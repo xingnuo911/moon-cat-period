@@ -1,4 +1,4 @@
-import io, json, re, urllib.request
+import io, json, os, re, urllib.request
 from PIL import Image
 
 SRC = "https://4mn3xe28sn013.doubao.link/app/app_17k73ttwpb9/"
@@ -72,6 +72,7 @@ def icons(photo_bytes):
 
 
 def main():
+    os.makedirs("assets", exist_ok=True)
     html = clean(get(SRC))
     open("index.html", "w", encoding="utf-8").write(html)
     icons(get(PHOTO, True))
